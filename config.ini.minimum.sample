@@ -1,0 +1,13 @@
+# Minimal config – fill these five values and you are ready to go.
+
+[RTC]
+Repo     = https://your-rtc-server:9443/ccm
+User     = your_username
+Password = your_password
+Workspace = MigrationWorkspace
+
+[Migration]
+StreamToMigrate = YourStreamName
+
+[Git]
+Directory = C:\temp\migration

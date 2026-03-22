@@ -1,0 +1,75 @@
+# ============================================================
+#  rtc2git – stream-level migration  |  config.ini.sample
+# ============================================================
+#
+#  Copy this file to config.ini and fill in your values.
+#  All entries marked REQUIRED must be provided.
+#  Entries marked OPTIONAL may be left blank for their defaults.
+#
+# ============================================================
+
+[RTC]
+# REQUIRED – RTC server URL (no trailing slash)
+Repo = https://your-rtc-server:9443/ccm
+
+# REQUIRED – RTC login credentials
+User = your_rtc_username
+Password = your_rtc_password
+
+# REQUIRED – Name of the RTC workspace to use (no spaces!)
+# If it does not exist it will be created automatically.
+# If it already exists, set UseExistingWorkspace = True below.
+Workspace = MyStreamMigrationWorkspace
+
+# OPTIONAL – 'lscm' (default) or 'scm'
+ScmCommand = lscm
+
+# OPTIONAL – RTC version number (default 5). Use 6 for RTC 6.x+
+RTCVersion = 5
+
+# OPTIONAL – Set to True if credentials are already stored via 'scm login'
+Stored = False
+
+# OPTIONAL – Include component root folders in the git tree
+IncludeComponentRoots = False
+
+# OPTIONAL – Set to True to reuse an existing workspace instead of creating one
+UseExistingWorkspace = False
+
+# OPTIONAL – File encoding (e.g. UTF-8).  Leave blank to use system default.
+encoding = UTF-8
+
+
+[Migration]
+# REQUIRED – Name of the RTC stream to migrate (no spaces!)
+# The tool will migrate ALL components in this stream in one go.
+StreamToMigrate = MyDevelopmentStream
+
+# OPTIONAL – Previous stream name (used for incremental / release-stream scenarios)
+PreviousStream =
+
+# OPTIONAL – Set to True if you supply History_<ComponentName>_<StreamName>.txt
+#             files to ensure the correct changeset ordering.
+#             False = sort purely by date (simpler but more merge-conflict risk)
+UseProvidedHistory = False
+
+# OPTIONAL – If True, automatically try accepting multiple changesets together
+#             when a single-changeset accept fails due to conflicts.
+UseAutomaticConflictResolution = False
+
+# OPTIONAL – Max changesets to batch-accept when resolving conflicts
+MaxChangeSetsToAcceptTogether = 10
+
+# OPTIONAL – Prefix prepended to every commit message that references a work item.
+#             Useful for linking to Jira/GitHub issues after migration.
+#             Example: "AP-"  →  commit message becomes "AP-1234 Fixed the bug"
+WorkItemPrefix =
+
+
+[Git]
+# OPTIONAL – Name of the git repository folder that will be created
+RepoName = MyDevelopmentStream_git
+
+# OPTIONAL – Parent directory where the git repo will be created
+#             Defaults to <current working directory>/migration_workspace
+Directory = C:\temp\rtc_migration
